@@ -71,7 +71,9 @@ Errors are raised as `avow.AvowError` with a stable `.code` (`expired`, `bad_sig
 
 Key resolvers are plain callables `(iss, kid) -> public JWK | None`. Network resolvers
 (`well_known_resolver`, `well_known_revocations`, `well_known_card_resolver`) use urllib
-by default and accept a `fetch(url, headers) -> (status, body_bytes)` callable.
+by default and accept a `fetch(url, headers) -> (status, body_bytes)` callable. For registry
+`/api/v1/*` endpoints (cards, intents, verify codes, revocations, log heads, reports), use
+`avow.RegistryClient`.
 
 ## Guard for agents that use browsers, apps and files
 

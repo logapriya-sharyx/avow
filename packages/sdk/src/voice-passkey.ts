@@ -239,7 +239,8 @@ function validateBaseUrl(baseUrl: string): string {
   if (typeof baseUrl !== 'string' || !baseUrl.trim()) {
     throw new RangeError('baseUrl is required and must be an http:// or https:// URL');
   }
-  const cleaned = baseUrl.trim().replace(/\/+$/, '');
+  let cleaned = baseUrl.trim();
+  while (cleaned.endsWith('/')) cleaned = cleaned.slice(0, -1);
   let parsed: URL;
   try {
     parsed = new URL(cleaned);
